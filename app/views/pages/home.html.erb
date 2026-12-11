@@ -1,0 +1,54 @@
+<% content_for :title, "Railway Rails Starter" %>
+
+<style>
+  .starter { max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; font: 16px/1.6 system-ui, sans-serif; color: #1f2328; }
+  .starter h1 { font-size: 1.75rem; line-height: 1.25; margin-bottom: 0.5rem; }
+  .starter h2 { font-size: 1.125rem; margin-top: 2rem; }
+  .starter code { font-size: 0.9em; background: #f3f4f6; padding: 0.1em 0.3em; border-radius: 4px; }
+  .status { border: 1px solid #d0d7de; border-left-width: 6px; border-radius: 6px; padding: 0.75rem 1rem; }
+  .status.on { border-left-color: #1a7f37; }
+  .status.off { border-left-color: #9a6700; }
+  .test-link { display: inline-block; margin-top: 0.25rem; padding: 0.4rem 0.8rem; border: 1px solid #cf222e; border-radius: 6px; color: #cf222e; text-decoration: none; }
+  .test-link:hover, .test-link:focus-visible { background: #fff5f5; }
+</style>
+
+<main class="starter">
+  <h1>Your Rails app is running on Railway</h1>
+  <p>
+    This is a Rails <%= Rails.version %> app on Ruby <%= RUBY_VERSION %>, with
+    AppSignal monitoring for errors and performance.
+  </p>
+
+  <h2>AppSignal status</h2>
+  <% if @appsignal_active %>
+    <p class="status on">
+      <strong>AppSignal is active.</strong> A Push API key is set, and this app
+      sends errors and performance data to AppSignal.
+    </p>
+  <% elsif @push_api_key_set %>
+    <p class="status off">
+      <strong>AppSignal is not active.</strong> A Push API key is set, but
+      AppSignal only reports from the production environment (this is
+      <code><%= Rails.env %></code>).
+    </p>
+  <% else %>
+    <p class="status off">
+      <strong>AppSignal is not active.</strong> No Push API key is set. Add
+      <code>APPSIGNAL_PUSH_API_KEY</code> to this service's variables on
+      Railway and redeploy to start monitoring.
+    </p>
+  <% end %>
+
+  <h2>Test error reporting</h2>
+  <p>
+    This link raises a test exception on purpose. With AppSignal active, the
+    error shows up in your AppSignal app within a minute or two.
+  </p>
+  <p><a class="test-link" href="<%= test_error_path %>">Raise a test error</a></p>
+
+  <h2>Learn more</h2>
+  <ul>
+    <li><a href="https://docs.appsignal.com/ruby">AppSignal Ruby documentation</a></li>
+    <li><a href="https://www.appsignal.com">AppSignal website</a></li>
+  </ul>
+</main>
