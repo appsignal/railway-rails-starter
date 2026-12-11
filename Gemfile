@@ -38,8 +38,9 @@ gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 gem "image_processing", "~> 2.3"
-# image_processing 2.x no longer installs ruby-vips, which Active Storage uses for variants
-gem "ruby-vips", "~> 2.2"
+# image_processing 2.x no longer installs ruby-vips, which Active Storage uses for
+# variants. Active Storage loads it when needed, so it needs libvips only then.
+gem "ruby-vips", "~> 2.2", require: false
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
